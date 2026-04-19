@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Will you be my phadn? 💕</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap');
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow: hidden;
+      text-align: center;
+      color: #333;
+    }
+
+    .container {
+      max-width: 90%;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    h1 {
+      font-size: 2.2rem; /* mobile ke liye thoda chhota */
+      margin-bottom: 15px;
+      text-shadow: 0 0 15px rgba(255, 105, 180, 0.5);
+    }
+
+    @media (min-width: 600px) {
+      h1 { font-size: 2.8rem; }
+    }
+
+    .gif {
+      width: 180px;
+      height: 180px;
+      margin: 15px auto;
+      display: block;
+      max-width: 100%;
+    }
+
+    @media (min-width: 600px) {
+      .gif { width: 220px; height: 220px; }
+    }
+
+    .buttons {
+      margin-top: 30px;
+      position: relative;
+    }
+
+    button {
+      font-size: 1.3rem;
+      padding: 15px 35px;
+      margin: 10px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      min-width: 140px; /* mobile touch ke liye better */
+    }
+
+    #yesBtn {
+      background: #ff4d94;
+      color: white;
+    }
+
+    #yesBtn:hover, #yesBtn:active {
+      transform: scale(1.1);
+      background: #ff1a7a;
+    }
+
+    #noBtn {
+      background: #666;
+      color: white;
+      position: absolute;
+      transition: all 0.4s;
+    }
+
+    .hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Will you be my phadn? 💕</h1>
+    
+    <img src="https://media.tenor.com/EBV7OT7ACfwAAAAj/u-u-qua-qua-u-quaa.gif" 
+         alt="Cute Qua Qua" class="gif">
+
+    <p style="font-size:1.3rem; margin:20px 0;">Ravi se Shalu ke liye ❤️</p>
+
+    <div class="buttons">
+      <button id="yesBtn">Yes 💖</button>
+      <button id="noBtn">No 😢</button>
+    </div>
+  </div>
+
+  <div class="hearts" id="hearts"></div>
+
+  <script>
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    let noClickCount = 0;
+
+    const funnyMessages = [
+      "Arre nahi nahi 😂",
+      "Phir se soch lo Shalu!",
+      "No nahi hota yaha 😭",
+      "Ravi ro dega ab!",
+      "Try again baby ❤️",
+      "Bhaag rahi hai button 😂",
+      "Last warning... 💕",
+      "Ab toh Yes hi kar do na 😭❤️"
+    ];
+
+    yesBtn.addEventListener('click', () => {
+      document.body.innerHTML = `
+        <div style="text-align:center; padding:40px 20px; background:linear-gradient(135deg, #ff9a9e, #fad0c4); height:100vh; display:flex; flex-direction:column; justify-content:center; font-family:Poppins; box-sizing:border-box;">
+          <h1 style="font-size:2.8rem;">Yayyy! 💖💖💖</h1>
+          <p style="font-size:1.8rem; margin:25px 0;">Thank you meri phadn Shalu ❤️</p>
+          <p style="font-size:1.4rem;">Ab se har din Valentine hai hamara!</p>
+          <img src="https://media.tenor.com/EBV7OT7ACfwAAAAj/u-u-qua-qua-u-quaa.gif" style="width:220px; max-width:80%; margin:25px auto;">
+          <p style="font-size:1.6rem; margin-top:20px;">I Love You Shalu ❤️</p>
+          <p style="margin-top:30px; font-size:1.2rem;">\~ Tumhara Ravi</p>
+        </div>`;
+    });
+
+    noBtn.addEventListener('click', () => {
+      noClickCount++;
+      noBtn.textContent = funnyMessages[Math.min(noClickCount-1, funnyMessages.length-1)];
+
+      const maxX = window.innerWidth - 180;
+      const maxY = window.innerHeight - 100;
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+
+      noBtn.style.position = 'fixed';
+      noBtn.style.left = x + 'px';
+      noBtn.style.top = y + 'px';
+
+      const newSize = Math.min(1.3, 1.05 + (noClickCount * 0.08));
+      noBtn.style.transform = `scale(${newSize})`;
+    });
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.textContent = ['💕','❤️','💖','💗'][Math.floor(Math.random()*4)];
+      heart.style.position = 'fixed';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.top = '-50px';
+      heart.style.fontSize = Math.random() * 25 + 20 + 'px';
+      heart.style.opacity = Math.random() * 0.7 + 0.5;
+      heart.style.zIndex = '-1';
+      heart.style.animation = `fall ${Math.random() * 5 + 6}s linear forwards`;
+      document.getElementById('hearts').appendChild(heart);
+      setTimeout(() => heart.remove(), 12000);
+    }
+
+    setInterval(createHeart, 280);
+
+    const style = document.createElement('style');
+    style.innerHTML = `@keyframes fall { to { transform: translateY(110vh) rotate(30deg); opacity: 0; } }`;
+    document.head.appendChild(style);
+  </script>
+</body>
+</html>
